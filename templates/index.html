@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>芙芙</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 主聊天区域（侧栏已删除，保留顶部角色展示） -->
+        <div class="main-content">
+            <!-- 顶部导航 -->
+            <div class="chat-header">
+                <div class="header-info">
+                    <div class="header-avatar" id="headerAvatar">🌸</div>
+                    <div class="header-text">
+                        <div class="header-name" id="headerName">芙芙</div>
+                        <div class="header-status">在线</div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" id="voiceToggle" title="开启/关闭语音">🔊</button>
+                </div>
+            </div>
+
+            <!-- 消息区域 -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <div class="welcome-icon"></div>
+                    <h2></h2>
+                    
+                </div>
+            </div>
+
+            <!-- 输入区域 -->
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="输入消息..." 
+                        rows="1"
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M22 2L15 22L11 13L2 9L22 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载提示 -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <!-- 固定位置的清空对话按钮（页面右下角） -->
+    <button class="clear-chat-fixed" id="clearChat">清空对话</button>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
